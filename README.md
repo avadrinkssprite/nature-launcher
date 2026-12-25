@@ -28,12 +28,12 @@
 
 ## Installing
 
-**Windows:** download **NatureLauncherSetup.exe** from [Releases](https://github.com/avadrinkssprite/nature-launcher/releases/latest) and run it. You can choose the install folder and whether to add Start menu and Desktop shortcuts.
+**Windows:** download **NatureLauncherSetup.exe** from [Releases](https://git.azula.website/ava/nature-launcher/releases/tag/installer) and run it. You can choose the install folder and whether to add Start menu and Desktop shortcuts.
 
 **Linux** (x64 / ARM64): installs for your user only and adds an app menu entry. Run it again to update; add `-s -- --uninstall` after `bash` to remove it.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/avadrinkssprite/nature-launcher/main/install.sh | bash
+curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash
 ```
 
 ## How updates work

@@ -844,13 +844,13 @@ h('launch', async id => {
 
 // ---------- self-update ----------
 // The installer copies the repo's main branch into resources/app, version.txt included.
-// A different ID on GitHub means newer code was pushed; the installer then pulls it.
+// A different ID on NuTTY (git.azula.website) means newer code was pushed; the installer then pulls it.
 // isPackaged is false under `npm start` (electron.exe), true for the installed "Nature Launcher.exe".
-const REPO = 'avadrinkssprite/nature-launcher';
+const REPO = 'https://git.azula.website/ava/nature-launcher';
 async function checkForUpdate() {
   if (!app.isPackaged) return; // dev runs (npm start) never prompt
   const local = fs.readFileSync(path.join(__dirname, 'version.txt'), 'utf8').trim();
-  const r = await fetch(`https://raw.githubusercontent.com/${REPO}/main/version.txt?t=${Date.now()}`, { headers: UA });
+  const r = await fetch(`${REPO}/raw/branch/main/version.txt?t=${Date.now()}`, { headers: UA });
   const remote = r.ok ? (await r.text()).trim() : '';
   if (!/^[0-9a-f]{32}$/.test(remote) || remote === local) return;
   const { response } = await dialog.showMessageBox(win, {
@@ -863,11 +863,11 @@ async function checkForUpdate() {
   if (process.platform === 'linux') {
     // Linux installs come from install.sh in the repo; re-running it is the update
     const sh = path.join(app.getPath('temp'), 'nature-launcher-install.sh');
-    await core.download(`https://raw.githubusercontent.com/${REPO}/main/install.sh?t=${Date.now()}`, sh);
+    await core.download(`${REPO}/raw/branch/main/install.sh?t=${Date.now()}`, sh);
     spawn('bash', [sh, '--update'], { detached: true, stdio: 'ignore' }).unref();
   } else {
     const setup = path.join(app.getPath('temp'), 'NatureLauncherSetup.exe');
-    await core.download(`https://github.com/${REPO}/releases/latest/download/NatureLauncherSetup.exe`, setup);
+    await core.download(`${REPO}/releases/download/installer/NatureLauncherSetup.exe`, setup);
     spawn(setup, ['/update', '/dir', path.dirname(process.execPath)], { detached: true, stdio: 'ignore' }).unref();
   }
   app.quit();

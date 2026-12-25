@@ -21,9 +21,9 @@ using Microsoft.Win32;
 
 static class Setup
 {
-    public const string Repo = "avadrinkssprite/nature-launcher";
+    public const string Repo = "https://git.azula.website/ava/nature-launcher";
     // app code comes straight from the repo; the Electron runtime from Electron's official release
-    public const string RepoZip = "https://github.com/" + Repo + "/archive/refs/heads/main.zip";
+    public const string RepoZip = Repo + "/archive/main.zip";
     public const string ElectronZip = "https://github.com/electron/electron/releases/download/v{0}/electron-v{0}-win32-x64.zip";
     public const string AppName = "Nature Launcher";
     public const string ExeName = "Nature Launcher.exe";
@@ -106,7 +106,7 @@ static class Setup
         }
     }
 
-    // stripTop: GitHub archives wrap everything in a "<repo>-main/" folder
+    // stripTop: repo archives wrap everything in one top folder ("<repo>/" on NuTTY)
     static void Extract(string zip, string dest, bool stripTop, Action<string, int> report, string label, int from, int to)
     {
         string root = Path.GetFullPath(dest) + Path.DirectorySeparatorChar;

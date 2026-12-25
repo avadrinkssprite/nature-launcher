@@ -3,13 +3,13 @@
 # Installs the app straight from the GitHub repo's main branch plus the Electron runtime it pins,
 # so there are no per-version builds. Re-running it updates the launcher.
 #
-#   curl -fsSL https://raw.githubusercontent.com/avadrinkssprite/nature-launcher/main/install.sh | bash
+#   curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash
 #
 # Options: --update (used by the launcher: waits for it to exit, then reopens it)  --uninstall
 # Instances and settings live in ~/.config/nature-launcher and are never touched.
 set -euo pipefail
 
-REPO=avadrinkssprite/nature-launcher
+REPO=https://git.azula.website/ava/nature-launcher
 DATA="${XDG_DATA_HOME:-$HOME/.local/share}"
 DIR="$DATA/nature-launcher"
 BIN="$HOME/.local/bin/nature-launcher"
@@ -52,9 +52,9 @@ tmp="$(mktemp -d)"
 trap 'rm -rf "$tmp"' EXIT
 
 say "Downloading Nature Launcher"
-fetch "https://github.com/$REPO/archive/refs/heads/main.zip" "$tmp/repo.zip"
+fetch "$REPO/archive/main.zip" "$tmp/repo.zip"
 mkdir "$tmp/repo" && unpack "$tmp/repo.zip" "$tmp/repo"
-app="$(find "$tmp/repo" -mindepth 1 -maxdepth 1 -type d | head -n 1)" # GitHub wraps it in <repo>-main/
+app="$(find "$tmp/repo" -mindepth 1 -maxdepth 1 -type d | head -n 1)" # the archive wraps it in one top folder
 [ -f "$app/main.js" ] || die "The download did not contain the launcher"
 
 ver="$(grep -A1 '"node_modules/electron"' "$app/package-lock.json" | sed -n 's/.*"version": *"\([^"]*\)".*/\1/p')"

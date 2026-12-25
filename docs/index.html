@@ -127,8 +127,8 @@
     <a class="caps shadowed" href="#features">Features</a>
     <a class="caps shadowed" href="#install">Install</a>
     <a class="caps shadowed" href="#faq">FAQ</a>
-    <a class="caps shadowed" href="https://github.com/avadrinkssprite/nature-launcher">GitHub</a>
-    <a class="btn caps" href="https://github.com/avadrinkssprite/nature-launcher/releases/latest/download/NatureLauncherSetup.exe">Download</a>
+    <a class="caps shadowed" href="https://git.azula.website/ava/nature-launcher">Source</a>
+    <a class="btn caps" href="https://git.azula.website/ava/nature-launcher/releases/download/installer/NatureLauncherSetup.exe">Download</a>
   </nav>
 
   <header class="hero" id="top">
@@ -137,7 +137,7 @@
     <div class="meta caps shadowed"><span>Minecraft launcher</span><span>Free · Windows &amp; Linux</span></div>
     <p class="lede shadowed">Every version, every loader, one quiet harbour.</p>
     <div class="actions">
-      <a class="btn big caps" href="https://github.com/avadrinkssprite/nature-launcher/releases/latest/download/NatureLauncherSetup.exe">Download for Windows →</a>
+      <a class="btn big caps" href="https://git.azula.website/ava/nature-launcher/releases/download/installer/NatureLauncherSetup.exe">Download for Windows →</a>
       <a class="btn big caps ghost" href="#features">What it does</a>
     </div>
     <p class="note shadowed">A small installer that fetches the latest launcher. Updates install themselves. On Linux? <a href="#install">One command</a>.</p>
@@ -172,16 +172,16 @@
     <h2>Three steps</h2>
     <p class="intro">No admin rights needed. Everything installs for your Windows account only.</p>
     <ol class="steps">
-      <li><strong>Download the installer</strong><span>Get <a href="https://github.com/avadrinkssprite/nature-launcher/releases/latest/download/NatureLauncherSetup.exe">NatureLauncherSetup.exe</a>. It's tiny because it downloads the launcher itself.</span></li>
+      <li><strong>Download the installer</strong><span>Get <a href="https://git.azula.website/ava/nature-launcher/releases/download/installer/NatureLauncherSetup.exe">NatureLauncherSetup.exe</a>. It's tiny because it downloads the launcher itself.</span></li>
       <li><strong>Run it</strong><span>If Windows shows "Windows protected your PC", click <em>More info</em>, then <em>Run anyway</em>. The installer isn't code-signed yet.</span></li>
       <li><strong>Choose a folder and shortcuts</strong><span>Pick where to install and whether you want Start menu and Desktop shortcuts, then press Install.</span></li>
     </ol>
     <div class="linux">
       <strong class="caps">On Linux</strong>
       <p>Paste this into a terminal. It installs for your user only (no sudo) and adds Nature Launcher to your app menu. Run it again any time to update; the launcher also updates itself.</p>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/avadrinkssprite/nature-launcher/main/install.sh | bash</code></pre>
+      <pre><code>curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash</code></pre>
       <p>To uninstall, run this. Your instances and worlds in <code>~/.config/nature-launcher</code> are kept; delete that folder yourself if you want them gone too.</p>
-      <pre><code>curl -fsSL https://raw.githubusercontent.com/avadrinkssprite/nature-launcher/main/install.sh | bash -s -- --uninstall</code></pre>
+      <pre><code>curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash -s -- --uninstall</code></pre>
     </div>
   </section>
 
@@ -194,20 +194,20 @@
   <section id="faq">
     <span class="kicker caps">FAQ</span>
     <h2>Questions</h2>
-    <details><summary>Is it free?</summary><p>Yes. Nature Launcher is free and its code is on <a href="https://github.com/avadrinkssprite/nature-launcher">GitHub</a>. You still need to own Minecraft to play online.</p></details>
+    <details><summary>Is it free?</summary><p>Yes. Nature Launcher is free and its code is on <a href="https://git.azula.website/ava/nature-launcher">Source</a>. You still need to own Minecraft to play online.</p></details>
     <details><summary>Where are my worlds and mods stored?</summary><p>In <code>%APPDATA%\nature-launcher</code>. Each instance is a folder under <code>instances</code> with its own <code>saves</code>, <code>mods</code>, <code>resourcepacks</code> and <code>shaderpacks</code>. The Folder button in the launcher opens it for you.</p></details>
     <details><summary>Why does Windows warn me about the installer?</summary><p>Windows SmartScreen warns about apps that aren't code-signed, which costs money every year. Click <em>More info</em>, then <em>Run anyway</em>. You can read exactly what the installer does in <code>installer/Setup.cs</code> on GitHub.</p></details>
-    <details><summary>How do I uninstall it?</summary><p><strong>Windows:</strong> open Settings → Apps → Installed apps, find Nature Launcher and choose Uninstall. Your instances and worlds stay in <code>%APPDATA%\nature-launcher</code> unless you delete that folder yourself.</p><p><strong>Linux:</strong> run <code>curl -fsSL https://raw.githubusercontent.com/avadrinkssprite/nature-launcher/main/install.sh | bash -s -- --uninstall</code> in a terminal. It removes the app and its menu entry; your instances stay in <code>~/.config/nature-launcher</code> unless you delete that folder yourself.</p></details>
+    <details><summary>How do I uninstall it?</summary><p><strong>Windows:</strong> open Settings → Apps → Installed apps, find Nature Launcher and choose Uninstall. Your instances and worlds stay in <code>%APPDATA%\nature-launcher</code> unless you delete that folder yourself.</p><p><strong>Linux:</strong> run <code>curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash -s -- --uninstall</code> in a terminal. It removes the app and its menu entry; your instances stay in <code>~/.config/nature-launcher</code> unless you delete that folder yourself.</p></details>
     <details><summary>Does it work on Mac or Linux?</summary><p>Linux, yes: x64 and ARM64, using the one-line install above (see <a href="#install">Install</a> for the uninstall command too). Mac isn't supported yet.</p></details>
   </section>
 
   <section class="cta">
     <h2 class="shadowed">Set sail.</h2>
-    <a class="btn big caps" href="https://github.com/avadrinkssprite/nature-launcher/releases/latest/download/NatureLauncherSetup.exe">Download for Windows →</a>
+    <a class="btn big caps" href="https://git.azula.website/ava/nature-launcher/releases/download/installer/NatureLauncherSetup.exe">Download for Windows →</a>
   </section>
 
   <footer>
-    <span>Nature Launcher · <a href="https://github.com/avadrinkssprite/nature-launcher">GitHub</a></span>
+    <span>Nature Launcher · <a href="https://git.azula.website/ava/nature-launcher">Source</a></span>
     <span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span>
   </footer>
 
