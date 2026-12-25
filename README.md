@@ -2,73 +2,22 @@
   <img src="build/icon.png" width="128" alt="Nature Launcher icon: a pixel-art sunset over the sea">
 </p>
 
-<h1 align="center">Nature Launcher</h1>
+<h1 align="center">Nature Launcher has moved</h1>
 
-<p align="center">A Minecraft launcher with instances, Modrinth built in, and a pixel-art ocean at dusk.</p>
+<p align="center"><strong><a href="https://git.azula.website/ava/nature-launcher">git.azula.website/ava/nature-launcher</a></strong></p>
 
-<p align="center">
-  <img src="docs/screenshot.png" alt="Nature Launcher home screen over the animated pixel-art ocean background">
-</p>
+Nature Launcher now lives on NuTTY. This GitHub repo is no longer updated.
 
-## Features
+- **Code, issues and updates:** https://git.azula.website/ava/nature-launcher
+- **Windows installer:** [NatureLauncherSetup.exe](https://git.azula.website/ava/nature-launcher/releases/download/1/NatureLauncherSetup.exe)
+- **Linux:**
 
-- **Instances** for Vanilla, Fabric, Quilt, Forge and NeoForge, for every Mojang release (snapshots and old betas optional). Each instance has its own worlds, mods and settings.
-- **Custom versions**: bring your own version `.json` (and `.jar`).
-- **Import from other launchers**: copy instances from Prism Launcher, PolyMC, MultiMC, Modrinth App, CurseForge, ATLauncher, GDLauncher or a `.minecraft` folder. Use the Import button in the sidebar. The originals are left untouched.
-- **Launch args per instance**: extra JVM and game arguments, added after the defaults so they override them.
-- **Manage content in the app**: mods, resource packs and shaders. Enable or disable, delete, add files or drag them in.
-- **Modrinth built in**: search mods, resource packs and shaders filtered to the instance's version and loader, and install them with their required dependencies.
-- **Modpacks**: import from Modrinth search or from a local `.mrpack` file.
-- **Update all**: checks every mod, resource pack and shader against Modrinth, including files you added yourself.
-- **Automatic Java**: downloads the right Java runtime for each Minecraft version (Java 8 for 1.8.9, 21 for 1.21, …).
-- **Accounts**: Microsoft sign-in, a session token, or an offline username.
-- **Localts**: add your [Localts](https://localts.store) API key in Settings to get Orders and Shop buttons — buy accounts and import them straight into the account switcher, or copy their session and refresh tokens.
-- **Custom background**: pick any PNG, JPG, GIF or WebP in Settings to replace the ocean.
-- **Animated pixel-art background** drawn live on a canvas: clouds lit by the setting sun, moving waves, a lighthouse and gulls.
+  ```sh
+  curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash
+  ```
 
-## Installing
+## Already installed?
 
-**Windows:** download **NatureLauncherSetup.exe** from [Releases](https://git.azula.website/ava/nature-launcher/releases/tag/1) and run it. You can choose the install folder and whether to add Start menu and Desktop shortcuts.
+Nothing to do. Accept the update the next time the launcher opens: it switches the launcher to NuTTY, and every update after that comes from there. Your instances, worlds and settings are kept.
 
-**Linux** (x64 / ARM64): installs for your user only and adds an app menu entry. Run it again to update; add `-s -- --uninstall` after `bash` to remove it.
-
-```sh
-curl -fsSL https://git.azula.website/ava/nature-launcher/raw/branch/main/install.sh | bash
-```
-
-## How updates work
-
-There are no per-version builds. The installer downloads the launcher's code straight from this repo's `main` branch, plus the [Electron](https://www.electronjs.org) runtime version pinned in `package-lock.json` (downloaded only when that version changes).
-
-When the launcher starts, it compares its `version.txt` with the one on `main`. If they differ, it offers to update, then closes and runs the installer, which replaces the code and keeps your instances.
-
-To ship an update: commit your changes, run `npm run new-version`, commit `version.txt` and push.
-
-## Running from source
-
-Needs [Node.js](https://nodejs.org) 20 or newer.
-
-```sh
-npm install
-npm start
-```
-
-Runtime dependencies are bundled into `lib/deps.js` so the repo runs without `npm install` once installed. After changing dependencies, run `npm run bundle-deps`.
-
-## Where data lives
-
-Everything (instances, game files, Java runtimes, settings) is stored in `%APPDATA%\nature-launcher`. Each instance is a folder under `instances/` with its own `mods`, `resourcepacks`, `shaderpacks` and `saves`.
-
-## Project layout
-
-| File | What it does |
-| --- | --- |
-| `main.js` | Electron main process: instances, Modrinth, modpacks, accounts |
-| `mc.js` | Minecraft core: version resolving, libraries, assets, Java, loader installs, launching |
-| `importers.js` | Finds instances made by other launchers for importing |
-| `preload.js` | Bridge between the UI and the main process |
-| `src/` | UI (`index.html`, `style.css`, `app.js`) and the background (`bg.js`) |
-| `lib/deps.js` | Bundled npm dependencies (generated by `npm run bundle-deps`) |
-| `installer/` | The installer (`Setup.cs`, built with `npm run build:installer`) and its background image |
-| `docs/` | The website (GitHub Pages). `docs/bg.js` is a copy of `src/bg.js` |
-| `version.txt` | Random build ID; changing it on `main` makes installed launchers update |
+Older installers and launchers that still point here are sent to NuTTY too: the code on this branch and the installer in this repo's release both download from NuTTY.
