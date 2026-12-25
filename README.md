@@ -28,7 +28,7 @@
 
 ## Installing
 
-**Windows:** download **NatureLauncherSetup.exe** from [Releases](https://git.azula.website/ava/nature-launcher/releases/tag/installer) and run it. You can choose the install folder and whether to add Start menu and Desktop shortcuts.
+**Windows:** download **NatureLauncherSetup.exe** from [Releases](https://git.azula.website/ava/nature-launcher/releases/tag/1) and run it. You can choose the install folder and whether to add Start menu and Desktop shortcuts.
 
 **Linux** (x64 / ARM64): installs for your user only and adds an app menu entry. Run it again to update; add `-s -- --uninstall` after `bash` to remove it.
 
