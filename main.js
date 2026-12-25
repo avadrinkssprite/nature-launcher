@@ -867,7 +867,7 @@ async function checkForUpdate() {
     spawn('bash', [sh, '--update'], { detached: true, stdio: 'ignore' }).unref();
   } else {
     const setup = path.join(app.getPath('temp'), 'NatureLauncherSetup.exe');
-    await core.download(`${REPO}/releases/download/installer/NatureLauncherSetup.exe`, setup);
+    await core.download(`${REPO}/releases/download/1/NatureLauncherSetup.exe`, setup);
     spawn(setup, ['/update', '/dir', path.dirname(process.execPath)], { detached: true, stdio: 'ignore' }).unref();
   }
   app.quit();
